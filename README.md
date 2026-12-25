@@ -1,8 +1,17 @@
 # SwingLocale · Burp Suite 简体中文汉化
 
-**已验证版本：Burp Suite Professional 2026.12.4** · [下载 v1.0.0](https://github.com/dicclong/burp-suite-zh-cn/releases/tag/v1.0.0) · [兼容性说明](docs/COMPATIBILITY.md) · [MIT 许可证](LICENSE)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2563eb)](https://github.com/dicclong/burp-suite-zh-cn/releases/tag/v1.0.0)
+[![Burp Suite Professional 2026.12.4](https://img.shields.io/badge/Burp%20Suite%20Pro-2026.12.4-f0642b)](docs/COMPATIBILITY.md)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-087e8b)](#快速开始)
+[![License MIT](https://img.shields.io/badge/license-MIT-238636)](LICENSE)
 
 SwingLocale 在菜单、按钮、标签和选项卡中显示中文译文，同时保留英文原文，方便对照官方文档。它通过 Java Agent 在运行时加载外部词典，无需修改 Burp Suite 的原始 JAR。
+
+## 汉化效果
+
+![Burp Suite 的发现页，顶部菜单、左侧导航和操作按钮同时显示中文和英文](docs/swinglocale-discover.jpg)
+
+*Burp Suite Professional 2026.12.4 · 发现（Discover）页。左侧导航保留英文名称，方便对照官方文档。页面中的英文介绍保留原文。*
 
 | 英文原文 | 界面显示 |
 | --- | --- |
