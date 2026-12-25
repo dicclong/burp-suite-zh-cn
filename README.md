@@ -1,4 +1,7 @@
-# Burp Suite 中文汉化（SwingLocale 运行时方案）
+# Burp Suite V12.4 Pro 中文汉化（SwingLocale 运行时方案）
+
+> **适配版本：Burp Suite V12.4 Pro（2026.12.4）**
+> 本汉化 Agent 与词典基于 Burp Suite V12.4 Pro 制作并验证；其他版本的兼容性问题见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
 不修改 Burp Suite 的 JAR、不依赖内部混淆类名，通过一个轻量 Java Agent 在运行时把 Swing 界面文案按词典翻译成中文。
 
