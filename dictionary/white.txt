@@ -1,0 +1,136 @@
+(?i)Inspector
+(?i)x-[\w-]+
+.NET Beautifier
+A-Z 
+APIs?
+And|Or
+Channel:
+Cookie [jJ]ar
+Cookie[:s]
+E dd.MM.yyyy
+Extender:
+HTML|CSS|URL|XML|Gzip|Flash|GBK|Body|CPU|Burp|Host|IP|Light|Dark
+HTTP/\d
+HTTPS?|WebSocket
+Intruder:.+
+January|February|March|April|May|June|July|August|September|October|November|December
+JavaScript|Java|Python|Ruby|MB
+NTLMv\d+
+Nadeem Douba
+Null payloads
+# REST API
+Raw|Plain|Octal|Hex|Binary|Basic
+SHA\w*-\d+(/\d+)?
+SHA|TIGER|WHIRLPOOL|RTFM|TLS
+Scanner:.+
+Script.+
+Sequencer:.+
+TLS Ciphers
+User-Agent:
+\d+ \(\w+\)
+\d+[A-Za-z]+
+a-z
+abcdefghijklmnopqrstuvwxyz0123456789
+asp,aspx,jsp,php
+b[A-Z]\w+
+js,gif,jpg,png,css
+lbl\w+
+payload.+
+Collaborator.+
+Unlimited
+\w{3} \w{3} \d+ \d+:\d+:\d+ \w+ \d+
+(burp|javax)\..*
+[\w-]+\.[\w-]+
+\w{3} \w{3} \d+ \d{2}:\d{2}:\d{2} \w{3} \d{4} .*
+[a-zA-Z\d]+\(.+
+# 字母数字开头下划线
+[a-zA-Z\d]+_.+
+# 中间大写字母
+[a-zA-Z]+[A-Z]+[a-zA-Z]+
+# 中间大写字母
+.+\(String input\)
+# 中间-+:.连接的 无空格长串
+[a-zA-Z\d]+(?:[-:.+][a-zA-Z\d]+)+
+# 字母+数字
+\w+\d+
+# 协议链接
+\w+://.+
+# 非字符
+\W+
+# 日期
+\d+(/\d+)+
+# 文件路径
+\w:(?:[\\/][^\\/]+)+
+# Intruder
+\d+ of \d+
+Result #\d+
+# 数字.
+\d+\.
+# .数字
+\.\d+
+# 正则
+\^.*\$
+# 键值对 含-
+[\w-]+-[\w-]+:.+
+# 下划线开头
+_\w+
+url
+# carlos-montoya 反馈弹窗链接
+.*carlos-montoya.*
+# 临时文件路径日志 (日期 + burp*.tmp)
+.*burp\d+\.tmp.*
+# 产品名/专名/自映射保留英文
+(?i)Certain
+(?i)Firm
+(?i)Null payloads
+(?i)URL:
+(?i)WebSocket ID
+(?i)Burp AI
+(?i)Burp AT
+(?i)MCP Server
+(?i)Burp MCP Server
+(?i)Collaborator payload
+(?i)Discord
+(?i)Aa
+(?i)kettled
+(?i)boolean
+(?i)close
+(?i)Example text
+(?i)Lorem ipsum dolor sit amet
+(?i)Daniel S, PortSwigger & Daniel Allen, PortSwigger
+(?i)Corey Arthur, NCC Group
+(?i)https://github\.com/portswigger/mcp-server
+# Montoya API 代码签名提示 (matches(...) 方法签名)
+.*matches\([A-Za-z]+ [A-Za-z]+ \w+.*
+boolean matches\(.*
+# 日期格式 (Event log 时间戳)
+\d{4} Nov \d+
+\w{3} \d{2}/\d{2}/\d{4}
+\w{3} \d{2} Nov \d{4}
+# MIME 扩展名列表
+js,gif,jpg,png.*
+# MIME 事件流 HTML
+.*text/event-stream.*
+# MCP 扩展长页脚 HTML (含 github/style)
+<html><head><style.*</body></html>
+# 工具标题变体与残余短串
+.*Burp,
+.*redefined\.
+.*Burp AI:
+.*CPU:
+.*06 Nov 2026
+# matches() 方法签名带前导空格变体
+.*matches\(.*
+# 设置树/对话框不可翻译字符串 (BasicTreeUI 无文本注入点, 静默保留)
+<html><body><center>Inspector</center></body></html>
+<html><body><center>Repeater</center></body></html>
+<html><body><center>Burp Collaborator</center></body></html>
+<html><body><center>Organizer</center></body></html>
+<html>This script contains compilation errors. To apply it, edit the code to fix the errors.</html>
+<html>Inbox<b>?</b></html>
+<html><head><style.*
+# 扩展描述长 HTML (MCP/command injection)
+.*Model Context Protocol.*
+.*command injection.*
+(^gif$|^jpg$|^png$|^css$|^js$|^ico$|^svg$|^eot$|^woff$|^woff2$|^ttf$)
+(get|post)

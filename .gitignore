@@ -1,0 +1,16 @@
+# 构建产物
+lib/*.jar
+build/
+dist/
+*.class
+
+# 词典备份与临时文件
+dictionary/*.bak
+dictionary/*.tmp
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
