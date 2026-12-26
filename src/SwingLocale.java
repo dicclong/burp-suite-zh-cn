@@ -52,19 +52,15 @@ public final class SwingLocale {
             }
         }else if(c instanceof JLabel l){
             String t=translate(l.getText());if(!Objects.equals(t,l.getText()))l.setText(t);
-        }else if(c instanceof JTabbedPane p){
-            for(int i=0;i<p.getTabCount();i++){
-                String t=translate(p.getTitleAt(i));if(!Objects.equals(t,p.getTitleAt(i)))p.setTitleAt(i,t);
-            }
         }
     }
     private void visit(Component c){
         if(c instanceof JTextComponent || c instanceof JTable || c instanceof JTree ||
            c instanceof JList || c instanceof CellRendererPane || c instanceof JComboBox)return;
-        if((c instanceof JLabel || c instanceof AbstractButton || c instanceof JTabbedPane) && seen.add(c)){
+        if((c instanceof JLabel || c instanceof AbstractButton) && seen.add(c)){
             c.addPropertyChangeListener(e->{
                 String n=e.getPropertyName();
-                if("text".equals(n)||"indexForTitle".equals(n))EventQueue.invokeLater(()->update(c));
+                if("text".equals(n))EventQueue.invokeLater(()->update(c));
             });
             update(c);
         }
@@ -73,7 +69,7 @@ public final class SwingLocale {
     public void install(){
         Toolkit.getDefaultToolkit().addAWTEventListener(e->{
             if(e instanceof ContainerEvent a && a.getID()==ContainerEvent.COMPONENT_ADDED)
-                EventQueue.invokeLater(()->{visit(a.getChild());if(a.getContainer() instanceof JTabbedPane p)update(p);});
+                EventQueue.invokeLater(()->visit(a.getChild()));
             if(e instanceof WindowEvent w && w.getID()==WindowEvent.WINDOW_OPENED)visit(w.getWindow());
         },AWTEvent.CONTAINER_EVENT_MASK|AWTEvent.WINDOW_EVENT_MASK);
         EventQueue.invokeLater(()->{for(Window w:Window.getWindows())visit(w);});
@@ -91,14 +87,17 @@ public final class SwingLocale {
             JPanel panel=new JPanel();
             JMenu menu=new JMenu("Help");panel.add(menu);
             JButton button=new JButton("Cancel");panel.add(button);
-            JTabbedPane tabs=new JTabbedPane();tabs.addTab("Dashboard",new JPanel());panel.add(tabs);
+            JLabel tabLabel=new JLabel("Help");
+            JPanel tabPanel=new JPanel();tabPanel.add(tabLabel);
+            JTabbedPane tabs=new JTabbedPane();tabs.addTab("Dashboard",tabPanel);panel.add(tabs);
             JTextField input=new JTextField("Save",8);panel.add(input);
             JLabel status=new JLabel("Hiding 4xx responses");panel.add(status);
             locale.visit(panel);
             System.out.println(menu.getText()+" / "+button.getText()+" / "+tabs.getTitleAt(0)+" / "+status.getText());
             if(!menu.getText().equals("帮助（Help）") || !button.getText().equals("取消（Cancel）") ||
                !"Cancel".equals(button.getActionCommand()) || !"Save".equals(input.getText()) ||
-               !tabs.getTitleAt(0).equals("仪表盘（Dashboard）") || !status.getText().contains("隐藏"))throw new AssertionError();
+               !tabs.getTitleAt(0).equals("Dashboard") || !tabLabel.getText().equals("帮助（Help）") ||
+               !status.getText().contains("隐藏"))throw new AssertionError();
             if(!GraphicsEnvironment.isHeadless()){
                 JFrame frame=new JFrame("SwingLocale · 本地预览");
                 frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -107,4 +106,3 @@ public final class SwingLocale {
         });
     }
 }
-

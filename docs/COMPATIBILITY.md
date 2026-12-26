@@ -8,7 +8,7 @@
 
 - 旧词典注释写明：`# 放置在 BurpSuite 安装目录即可生效 (Translator 外置 cn*.txt 自动加载)`，即依赖 Burp 旧版加载点 / Translator 插件读取 Burp 安装目录下的 `cn*.txt`。
 - Burp 2026.x 的界面由 Swing 运行时动态构建，不再读取外部 `cn*.txt`，且内部类名/资源键随版本变化，改 JAR 或依赖旧加载点的方案跨大版本即失效。
-- 现方案：`SwingLocale` 以 `-javaagent` 在 JVM 启动时挂载，只通过 Swing 公开 API 翻译 `JLabel` / `AbstractButton` / `JTabbedPane` 的显示文本，不改 Burp JAR、不引用 Burp 内部类，与 Burp 版本解耦。
+- 现方案：`SwingLocale` 以 `-javaagent` 在 JVM 启动时挂载，只通过 Swing 公开 API 翻译 `JLabel` / `AbstractButton` 的显示文本，不改 Burp JAR、不引用 Burp 内部类，与 Burp 版本解耦。`JTabbedPane` 的选项卡标题保留英文，原因见第 10 节。
 
 ## 2. 大版本界面改动导致词条失配（静默回退英文）
 
@@ -64,3 +64,51 @@
 3. 看 stderr 是否输出 `SwingLocale: N rows, ...`（词典加载成功）。
 4. 在设置、Repeater、Intruder、Scanner 等界面抽查译文；新版本新增/改写的文案按“英文<TAB>译文”格式补充，避免重复键与过复杂正则。
 5. 遇到文本截断或界面异常，先移除 `-javaagent` 重启对照确认。
+6. 旧版 JAR 若在启动/新建项目时出现 `ErrorInjectingConstructor` 或 `IndexOutOfBoundsException: Index -1 out of bounds for length 1`，请升级到 v1.0.1 或更高版本的 `SwingLocale.jar`（原因见第 10 节）；先移除 `-javaagent` 用英文版对照，可快速确认与激活/许可证无关。
+
+## 10. 为什么不再翻译 JTabbedPane 选项卡标题（v1.0.1，2026-12-26）
+
+### 现象
+
+使用 v1.0.0 的 `SwingLocale.jar` 时，在“新建项目/启动项目”阶段可能报：
+
+```text
+An error occurred when starting a project with the selected options.
+
+Failed to create Burp project: Unable to create injector, see the following errors:
+
+1) [Guice/ErrorInjectingConstructor]: IndexOutOfBoundsException: Index -1 out of bounds for length 1
+  at burp.Zd6g.<init>(Unknown Source)
+  ...
+```
+
+同一个词典和 JAR 有时能进主界面、有时报错，英文版始终正常。
+
+### 根因
+
+Burp 启动时会在后台 `SwingWorker` 线程中构建面板，代码模式为：
+
+```java
+tabs.addTab(tab.text(), component);          // 1. 按英文标题添加选项卡
+int index = tabs.indexOfTab(tab.text());     // 2. 按同一标题定位索引
+tabs.setTabComponentAt(index, tab.comp());   // 3. 给该选项卡设置自定义标题组件
+```
+
+v1.0.0 的 Agent 会遍历 `JTabbedPane`，把 `getTitleAt(i)` 读到的英文标题替换成中文。该改写发生在事件分派线程（EDT）上，与后台构建线程并发：
+
+- 若改写发生在第 1 步之后、第 2 步之前，`indexOfTab(英文标题)` 找不到已被改成中文的标题，返回 `-1`；
+- 第 3 步 `setTabComponentAt(-1, ...)` 内部调用 `ArrayList.get(-1)`，抛出 `IndexOutOfBoundsException: Index -1 out of bounds for length 1`；
+- Guice 把它包装成 `ErrorInjectingConstructor`，即上面的报错。
+
+这是线程竞态，所以同一套文件“时好时坏”；也与具体哪个词条命中当时的选项卡标题有关（任意会被用作选项卡标题的词条都可能触发），并非某个翻译错误或激活组件导致。
+
+### 修复
+
+- `SwingLocale` 不再改写 `JTabbedPane` 的选项卡标题，同时移除 `indexForTitle` 监听与容器事件中的 `update(JTabbedPane)` 调用；
+- `JTabbedPane` 内的按钮、标签仍会正常递归翻译；`JLabel` / `AbstractButton` 的处理与词典未改动，自检同步改为断言选项卡标题保持英文、标题内的标签仍被翻译；
+- 结果：按钮、标签、任务配置等继续保持中英双语，选项卡标题（如 `Summary`、`Audit items`、`Issues`）保留英文，启动不再出现上述越界。
+
+### 升级建议
+
+- 将 `SwingLocale.jar` 更新到 v1.0.1 或更高版本（词典 `cn.txt` 无需改动）；
+- 上次异常退出后，Burp 会询问 “Safe mode（是否不加载扩展启动）”，选择“否（No）”即可正常启动。
